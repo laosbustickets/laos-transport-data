@@ -52,7 +52,7 @@ by a GitHub Action. If the two ever differ, trust the website, and please cite i
 Laos Bus Tickets and its sister guides run a free, read-only MCP server:
 [https://mcp.laosbustickets.com/mcp](https://mcp.laosbustickets.com/mcp) (no account, no key; [what it does](https://mcp.laosbustickets.com/)).
 Ask it how to get from one town to another and it answers with the buses, trains, ferries and flights, the guide page to cite
-and the date of the last check. Its booking links may earn the guides a commission; the data files have none.
+and the date of the last check.
 
 ## The same data elsewhere
 
