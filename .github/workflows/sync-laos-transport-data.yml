@@ -34,6 +34,7 @@ jobs:
           curl -fsSL --retry 3 https://laosbustickets.com/data/routes.csv -o routes.csv
           curl -fsSL --retry 3 https://laosbustickets.com/data/checkpoints.csv -o checkpoints.csv
           curl -fsSL --retry 3 https://laosbustickets.com/data/laos-train-timetable.json -o laos-train-timetable.json
+          curl -fsSL --retry 3 https://laosbustickets.com/data/laos-transport-map.geojson -o laos-transport-map.geojson
           mkdir -p maps
           for lang in en fr de es ja ko ru zh; do
             curl -fsSL --retry 3 https://laosbustickets.com/data/laos-transport-map-$lang.svg -o maps/laos-transport-map-$lang.svg
@@ -51,7 +52,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add routes.json checkpoints.json routes.csv checkpoints.csv laos-train-timetable.json maps
+          git add routes.json checkpoints.json routes.csv checkpoints.csv laos-train-timetable.json laos-transport-map.geojson maps
           if git diff --cached --quiet; then
             echo "No dataset changes detected."
           else
@@ -86,6 +87,7 @@ jobs:
                   "routes.csv",
                   "checkpoints.csv",
                   "laos-train-timetable.json",
+                  "laos-transport-map.geojson",
                   "maps/*.svg"
               ],
               commit_message="Sync datasets from LaosBusTickets.com"
