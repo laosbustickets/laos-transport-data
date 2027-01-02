@@ -13,6 +13,7 @@ tags:
 - border-crossings
 - bus-routes
 - maps
+- geojson
 configs:
 - config_name: checkpoints
   data_files: checkpoints.csv
@@ -33,6 +34,7 @@ by a GitHub Action. If the two ever differ, trust the website, and please cite i
 | `routes.json` | Bus, train and flight routes to, from and within Laos: border crossing used, duration, indicative fare, whether it can be booked online. | When routes change | [All routes](https://laosbustickets.com/routes/) |
 | `checkpoints.json` | Every checkpoint on the Lao Department of Immigration's register: hours, visa on arrival and eVisa status, coordinates, per-checkpoint verified date. | Weekly check | [Laos border checkpoints](https://laosbustickets.com/laos-border-checkpoints/) |
 | `checkpoints.csv`, `routes.csv` | The same two lists as flat tables, one row per checkpoint and per route, for spreadsheets and the table viewer. The JSON files hold the full details. | With the JSON files | [Sources](https://laosbustickets.com/sources/#open-data) |
+| `laos-transport-map.geojson` | The map as data: towns, railway stations, airports, the 17 land border crossings and the railway line, with OpenStreetMap positions (ODbL 1.0). | When routes or crossings change | [Laos transport map](https://laosbustickets.com/laos-transport-map/) |
 | `maps/laos-transport-map-<lang>.svg` | The Laos transport map in 8 languages (en, fr, de, es, ja, ko, ru, zh), portrait and `-landscape` (16 SVGs). | When routes or crossings change | [Laos transport map](https://laosbustickets.com/laos-transport-map/) |
 
 ## The timetable file
@@ -50,7 +52,7 @@ by a GitHub Action. If the two ever differ, trust the website, and please cite i
 Laos Bus Tickets and its sister guides run a free, read-only MCP server:
 [https://mcp.laosbustickets.com/mcp](https://mcp.laosbustickets.com/mcp) (no account, no key; [what it does](https://mcp.laosbustickets.com/)).
 Ask it how to get from one town to another and it answers with the buses, trains, ferries and flights, the guide page to cite
-and the date of the last check.
+and the date of the last check. Its booking links may earn the guides a commission; the data files have none.
 
 ## The same data elsewhere
 
@@ -61,13 +63,14 @@ and the date of the last check.
   [Hugging Face](https://huggingface.co/datasets/laosbustickets/southeast-asia-transport-data) and
   [Kaggle](https://www.kaggle.com/datasets/seatransport/southeast-asia-transport-data), and as a package for
   [npm](https://www.npmjs.com/package/@seatransport/data) and [PyPI](https://pypi.org/project/sea-transport-data/).
-- [ArcGIS Online](https://www.arcgis.com/home/item.html?id=d12d40d4e7dd4611bb5929bef92666b0): the border checkpoints on a map, with the
-  transport data of six other countries.
+- [ArcGIS Online](https://www.arcgis.com/home/item.html?id=d12d40d4e7dd4611bb5929bef92666b0): the map data of Laos and six other
+  countries on one map.
 - News: [@seatransporthub on X](https://x.com/seatransporthub).
 
 ## Licence and citation
 
-[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Credit "Laos Bus Tickets
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); `laos-transport-map.geojson` is under the
+[Open Database License](https://opendatacommons.org/licenses/odbl/1-0/) (positions © OpenStreetMap contributors). Credit "Laos Bus Tickets
 (laosbustickets.com)" and link the canonical page above. For example:
 Laos Bus Tickets, "Laos–China Railway timetable", https://laosbustickets.com/train-tickets-laos/.
 
