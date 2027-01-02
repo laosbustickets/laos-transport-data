@@ -39,6 +39,14 @@ jobs:
             curl -fsSL --retry 3 https://laosbustickets.com/data/laos-transport-map-$lang.svg -o maps/laos-transport-map-$lang.svg
             curl -fsSL --retry 3 https://laosbustickets.com/data/laos-transport-map-$lang-landscape.svg -o maps/laos-transport-map-$lang-landscape.svg
           done
+
+      # The copies are open data and link to the guide pages only: the website's own booking links are left out.
+      - name: Leave out the website's booking links
+        run: |
+          jq 'del(.. | objects | .bookingUrl, .reverseBookingUrl) | del(._meta.deeplinkPattern, ._meta.deeplinkNote)' routes.json > routes.tmp
+          if grep -qE '/go/|sub_id=' routes.tmp; then echo "A booking link is left in routes.json"; exit 1; fi
+          mv routes.tmp routes.json
+
       - name: Update GitHub repository
         run: |
           git config user.name "github-actions[bot]"
