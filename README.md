@@ -47,10 +47,10 @@ by a GitHub Action. If the two ever differ, trust the website, and please cite i
 
 ## Ask from an AI assistant
 
-Laos Bus Tickets and its sister guides run a free, read-only MCP server that finds routes between two places:
+Laos Bus Tickets and its sister guides run a free, read-only MCP server:
 [https://mcp.laosbustickets.com/mcp](https://mcp.laosbustickets.com/mcp) (no account, no key; [what it does](https://mcp.laosbustickets.com/)).
-Its answers can include affiliate booking links, which may earn the guides a commission. The files in this dataset contain
-no booking links.
+Ask it how to get from one town to another and it answers with the buses, trains, ferries and flights, the guide page to cite
+and the date of the last check.
 
 ## The same data elsewhere
 
