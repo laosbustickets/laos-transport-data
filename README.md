@@ -3,6 +3,8 @@ license: cc-by-4.0
 pretty_name: Laos Transport Data
 language:
 - en
+size_categories:
+- n<1K
 tags:
 - laos
 - transport
@@ -42,6 +44,26 @@ by a GitHub Action. If the two ever differ, trust the website, and please cite i
   `weekdays`, `weekdaysNotOnSaleYet` (days the app has not opened yet, not days the train
   does not run), and `stops[]` with `station`, `code`, `country`, `arrive`, `depart` and
   `utcOffset` (Laos UTC+7, China UTC+8).
+
+## Ask from an AI assistant
+
+Laos Bus Tickets and its sister guides run a free, read-only MCP server that finds routes between two places:
+[https://mcp.laosbustickets.com/mcp](https://mcp.laosbustickets.com/mcp) (no account, no key; [what it does](https://mcp.laosbustickets.com/)).
+Its answers can include affiliate booking links, which may earn the guides a commission. The files in this dataset contain
+no booking links.
+
+## The same data elsewhere
+
+- [Hugging Face](https://huggingface.co/datasets/laosbustickets/laos-transport-data) and
+  [GitHub](https://github.com/laosbustickets/laos-transport-data): this dataset, synced from the website every night.
+- Southeast Asia Transport Data: the same Laos files with Thailand, Vietnam, Cambodia, the Philippines and Indonesia, on
+  [GitHub](https://github.com/laosbustickets/southeast-asia-transport-data),
+  [Hugging Face](https://huggingface.co/datasets/laosbustickets/southeast-asia-transport-data) and
+  [Kaggle](https://www.kaggle.com/datasets/seatransport/southeast-asia-transport-data), and as a package for
+  [npm](https://www.npmjs.com/package/@seatransport/data) and [PyPI](https://pypi.org/project/sea-transport-data/).
+- [ArcGIS Online](https://www.arcgis.com/home/item.html?id=d12d40d4e7dd4611bb5929bef92666b0): the border checkpoints on a map, with the
+  transport data of six other countries.
+- News: [@seatransporthub on X](https://x.com/seatransporthub).
 
 ## Licence and citation
 
